@@ -89,7 +89,7 @@ struct RingBattery: View {
 
 Two things to know today:
 - Tapping "disconnect" in the ring sheet also stops a memory recording in progress.
-- The bundled firmware is 10.26. From 10.14 on, the ring calls itself `Museo_47cf` (before, `Muse_47cf`).
+- The bundled firmware is 11.18 (the ring reports 1.73), the first with the button map. From 10.14 on, the ring calls itself `Museo_47cf` (before, `Muse_47cf`).
 - Setup finds rings with "Muse" in the name, so both `Museo_47cf` and older `Muse_47cf` rings show in the sheet.
 - The kit reads the ring's version on every connect, but the updater still sends the image to a ring that already runs it.
 

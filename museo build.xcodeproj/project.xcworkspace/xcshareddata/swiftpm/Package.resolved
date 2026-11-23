@@ -51,8 +51,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/its4ff/museo-kit.git",
       "state" : {
-        "revision" : "d58a6ca8517bbe2f3fb629e660978fda16a95c47",
-        "version" : "0.3.2"
+        "revision" : "bc9a4ff62d733afc5a25573afd40cc602406c388",
+        "version" : "0.5.1"
       }
     },
     {
