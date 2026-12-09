@@ -48,6 +48,29 @@ nonisolated enum PanelMetrics {
     static let unseenDot: CGFloat = 5
 }
 
+/// The panel's own inks. Its paper is textured (the dune), so quiet text and lines sit a
+/// step darker here than on a flat page, to stay easy to read.
+enum PanelInk {
+    /// A row's chosen value: "parakeet ultra", "right ⌥".
+    static let value = MuseColor.ink
+    /// Second lines, hints, times, small glyphs.
+    static let quiet = MuseColor.ink70
+    /// A line between sections, and a key cap's edge.
+    static let rule = MuseColor.ink.opacity(0.13)
+    /// A switch that's off.
+    static let track = MuseColor.ink.opacity(0.22)
+}
+
+/// A hairline between the panel's sections.
+struct PanelRule: View {
+    var body: some View {
+        Rectangle()
+            .fill(PanelInk.rule)
+            .frame(height: 0.75)
+            .accessibilityHidden(true)
+    }
+}
+
 /// A switch at the panel's size: moss when on, a white knob. Drawn, so it never borrows the
 /// system's green. Use as `.toggleStyle(PanelSwitchStyle())`.
 struct PanelSwitchStyle: ToggleStyle {
@@ -56,7 +79,7 @@ struct PanelSwitchStyle: ToggleStyle {
             configuration.isOn.toggle()
         } label: {
             Capsule()
-                .fill(configuration.isOn ? AnyShapeStyle(MuseColor.primaryGradient) : AnyShapeStyle(MuseColor.ink.opacity(0.14)))
+                .fill(configuration.isOn ? AnyShapeStyle(MuseColor.primaryGradient) : AnyShapeStyle(PanelInk.track))
                 .frame(width: PanelMetrics.switchWidth, height: PanelMetrics.switchHeight)
                 .overlay(alignment: configuration.isOn ? .trailing : .leading) {
                     Circle()
@@ -91,13 +114,13 @@ struct PanelKeyCap: View {
     var body: some View {
         Text(text)
             .font(MuseType.captionMedium)
-            .foregroundStyle(MuseColor.ink70)
+            .foregroundStyle(PanelInk.value)
             .lineLimit(1)
             .padding(.horizontal, MuseSpacing.xxs)
             .frame(minWidth: PanelMetrics.keyCapWidth)
             .frame(height: PanelMetrics.keyCapHeight)
             .background(DuoColor.paper.opacity(0.9), in: Self.shape)
-            .overlay { Self.shape.strokeBorder(MuseColor.hairline, lineWidth: 1) }
+            .overlay { Self.shape.strokeBorder(PanelInk.rule, lineWidth: 1) }
             .fixedSize()
     }
 }
@@ -111,17 +134,17 @@ struct PanelChoiceLabel: View {
     var body: some View {
         HStack(spacing: MuseSpacing.xxs + MuseSpacing.xxs / 2) {
             Text(value)
-                .foregroundStyle(MuseColor.ink70)
+                .foregroundStyle(PanelInk.value)
                 .monospacedDigit()
                 .lineLimit(1)
             if let detail {
                 Text(detail)
-                    .foregroundStyle(MuseColor.ink55)
+                    .foregroundStyle(PanelInk.quiet)
                     .lineLimit(1)
             }
             Image(systemName: symbol)
                 .museSymbol(PanelMetrics.chevron, weight: .semibold)
-                .foregroundStyle(MuseColor.ink55)
+                .foregroundStyle(PanelInk.quiet)
         }
         .font(MuseType.meta)
         .frame(height: PanelMetrics.rowHeight)

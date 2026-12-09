@@ -69,7 +69,7 @@ struct CommandsSection: View {
             }
             HStack(spacing: MuseSpacing.sm) {
                 Text("end any hold with “send” to send it")
-                    .foregroundStyle(MuseColor.ink55)
+                    .foregroundStyle(PanelInk.quiet)
                 Spacer(minLength: 0)
                 Button(isAdding ? "cancel" : "add") {
                     if isAdding { close() } else { startAdding() }
@@ -175,7 +175,7 @@ struct CommandsSection: View {
                     HStack(spacing: PanelMetrics.alternateGap) {
                         ForEach(0..<others, id: \.self) { _ in
                             Circle()
-                                .fill(isHovered ? MuseColor.moss600 : MuseColor.moss300)
+                                .fill(isHovered ? MuseColor.moss600 : MuseColor.moss)
                                 .frame(width: PanelMetrics.alternateDot, height: PanelMetrics.alternateDot)
                         }
                     }
