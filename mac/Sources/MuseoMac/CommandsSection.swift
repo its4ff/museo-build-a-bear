@@ -81,8 +81,8 @@ struct CommandsSection: View {
             }
             .font(MuseType.caption)
             .frame(height: PanelMetrics.wordButton)
-            AgentsSection()
-                .padding(.top, MuseSpacing.md)
+            // "hey claude…" still works when said; its "talk to" list is off the panel
+            // (`AgentsSection`), since "open claude" above already covers it.
         }
         .padding(.bottom, MuseSpacing.xxs)
         .onAppear {

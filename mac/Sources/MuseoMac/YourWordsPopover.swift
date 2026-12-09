@@ -42,7 +42,7 @@ struct YourWordsPopover: View {
     var body: some View {
         VStack(alignment: .leading, spacing: MuseSpacing.sm) {
             VStack(alignment: .leading, spacing: 3) {
-                Text("your words.")
+                Text("your vocab.")
                     .font(MuseFont.lora(18))
                     .foregroundStyle(MuseColor.ink)
                 Text("names and words museo should hear right. commas between to add a few.")
